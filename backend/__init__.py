@@ -11,6 +11,7 @@ from flask import Flask, jsonify, request, render_template, send_file, session
 from werkzeug.exceptions import HTTPException
 from .data import ROOT, FEATURES, REACTIONS, clean_live, load_live
 from .analytics import summarize
+from .planner import register_planner
 
 @contextmanager
 def connection(path):
@@ -42,14 +43,16 @@ def create_app(config=None):
             session['owner'] = uuid.uuid4().hex
         return session['owner']
 
-    def frame():
-        token = request.args.get('dataset', 'builtin')
+    def load_dataset(token):
         if token == 'uploaded':
             path = uploads / (owner() + '.csv')
             if not path.exists():
                 raise ValueError('Upload a dataset first.')
             return pd.read_csv(path, parse_dates=['status_published'])
         return load_live()
+
+    def frame():
+        return load_dataset(request.args.get('dataset', 'builtin'))
 
     @app.get('/')
     def index():
@@ -74,9 +77,7 @@ def create_app(config=None):
     def model():
         return jsonify(data=json.loads((ROOT / 'models/model_metrics.json').read_text()))
 
-    @app.post('/api/predict')
-    def predict():
-        body = request.get_json(silent=True)
+    def prediction_inputs(body):
         if not isinstance(body, dict):
             raise ValueError('Provide a JSON object.')
         limits = {'Page total likes': (1, 1000000000), 'Category': (1, 3), 'Post Month': (1, 12), 'Post Weekday': (1, 7), 'Post Hour': (0, 23), 'Paid': (0, 1)}
@@ -95,6 +96,9 @@ def create_app(config=None):
         if body.get('Type') not in ['Photo', 'Video', 'Status', 'Link']:
             raise ValueError('Choose a supported post type.')
         inputs['Type'] = body['Type']
+        return inputs
+
+    def estimate(inputs):
         model_path = ROOT / 'models/engagement_model.joblib'
         if not hasattr(app, 'prediction_model'):
             app.prediction_model = joblib.load(model_path)
@@ -103,9 +107,17 @@ def create_app(config=None):
         lo, hi = report['page_likes_range']
         warning = 'Page likes are outside the training range; extrapolation is unreliable.' if not lo <= inputs['Page total likes'] <= hi else None
         level = ['Low', 'Medium', 'High'][int(np.searchsorted(report['thresholds'], result))]
+        return result, {'interactions': round(result, 1), 'level': level, 'warning': warning, 'model': report['selected_model'], 'test_mae': report['metrics']['mae']}
+
+    @app.post('/api/predict')
+    def predict():
+        inputs = prediction_inputs(request.get_json(silent=True))
+        result, response = estimate(inputs)
         with connection(app.config['DATABASE']) as db:
             db.execute('INSERT INTO predictions(owner,created_at,inputs,result) VALUES(?,?,?,?)', (owner(), datetime.now(timezone.utc).isoformat(), json.dumps(inputs), result))
-        return jsonify(data={'interactions': round(result, 1), 'level': level, 'warning': warning, 'model': report['selected_model'], 'test_mae': report['metrics']['mae']})
+        return jsonify(data=response)
+
+    register_planner(app, connection, owner, load_dataset, prediction_inputs, estimate)
 
     @app.get('/api/history')
     def history():
