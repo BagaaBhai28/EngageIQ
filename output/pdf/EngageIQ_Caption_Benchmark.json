@@ -1,0 +1,169 @@
+{
+  "topposts": {
+    "source_sha256": "daa36db28b54b77699991e9a9d7177161b1f1cf879a2169fc716a58fc021b255",
+    "source_rows": 1289,
+    "incomplete_rows": 37,
+    "older_rows": 0,
+    "duplicate_rows": 9,
+    "retained_rows": 1243,
+    "retained_pages": 37,
+    "first_date": "2022-02-27",
+    "last_date": "2022-03-27",
+    "holdout_rule": "SHA-256 first eight hex digits modulo 5 equals zero",
+    "cutoff_utc": "2022-03-19T00:00:00+00:00",
+    "held_out_pages": [
+      "Biblioteca Nacional del Per\u00fa",
+      "British Museum",
+      "Centre Pompidou",
+      "Columbia University Libraries",
+      "MIT Libraries",
+      "Minnesota Historical Society",
+      "Royal Museums Greenwich",
+      "Somerset House",
+      "The Cleveland Museum of Art",
+      "\u0395\u03b8\u03bd\u03b9\u03ba\u03ae \u0392\u03b9\u03b2\u03bb\u03b9\u03bf\u03b8\u03ae\u03ba\u03b7 \u03c4\u03b7\u03c2 \u0395\u03bb\u03bb\u03ac\u03b4\u03bf\u03c2 - National Library of Greece"
+    ],
+    "training_posts": 614,
+    "training_pages": 27,
+    "metadata_features": [
+      "month",
+      "weekday"
+    ],
+    "excluded_posts": 250,
+    "cohorts": {
+      "later_seen_pages": {
+        "posts": 273,
+        "pages": 26,
+        "mae": {
+          "median": 174.5916,
+          "metadata_ridge": 246.5877,
+          "caption_ridge": 220.7617
+        },
+        "page_macro_mae": {
+          "median": 234.0475,
+          "metadata_ridge": 303.6991,
+          "caption_ridge": 263.337
+        },
+        "by_format": {}
+      },
+      "later_held_out_pages": {
+        "posts": 106,
+        "pages": 10,
+        "mae": {
+          "median": 175.6698,
+          "metadata_ridge": 268.0803,
+          "caption_ridge": 258.7938
+        },
+        "page_macro_mae": {
+          "median": 277.8897,
+          "metadata_ridge": 357.0833,
+          "caption_ridge": 345.4966
+        },
+        "by_format": {}
+      }
+    }
+  },
+  "brightdata": {
+    "source_sha256": "7f20bdc9c790e57726187e123f21e68ca76d319f225ebefd6f36d69de58e3fc7",
+    "source_rows": 1000,
+    "incomplete_rows": 22,
+    "older_rows": 34,
+    "duplicate_rows": 3,
+    "retained_rows": 941,
+    "retained_pages": 25,
+    "first_date": "2023-01-04",
+    "last_date": "2024-07-16",
+    "holdout_rule": "All pages whose first eligible post falls on or after the cutoff",
+    "cutoff_utc": "2024-01-01T00:00:00+00:00",
+    "held_out_pages": [
+      "100037758502838",
+      "100050922141841",
+      "100052439923460",
+      "100063883590092",
+      "100064290655910",
+      "100064519611158",
+      "100064749934480",
+      "100064942651735",
+      "100068146474354"
+    ],
+    "training_posts": 588,
+    "training_pages": 16,
+    "metadata_features": [
+      "post_type",
+      "month",
+      "weekday",
+      "hour"
+    ],
+    "excluded_posts": 0,
+    "cohorts": {
+      "later_seen_pages": {
+        "posts": 344,
+        "pages": 1,
+        "mae": {
+          "median": 7314.6279,
+          "metadata_ridge": 7717.9397,
+          "caption_ridge": 7589.8521
+        },
+        "page_macro_mae": {
+          "median": 7314.6279,
+          "metadata_ridge": 7717.9397,
+          "caption_ridge": 7589.8521
+        },
+        "by_format": {
+          "post": {
+            "posts": 342,
+            "pages": 1,
+            "mae": {
+              "median": 7339.6637,
+              "metadata_ridge": 7742.1458,
+              "caption_ridge": 7617.6489
+            }
+          },
+          "reel": {
+            "posts": 2,
+            "pages": 1,
+            "mae": {
+              "median": 3033.5,
+              "metadata_ridge": 3578.7081,
+              "caption_ridge": 2836.5961
+            }
+          }
+        }
+      },
+      "later_held_out_pages": {
+        "posts": 9,
+        "pages": 9,
+        "mae": {
+          "median": 3381.5556,
+          "metadata_ridge": 5035.8361,
+          "caption_ridge": 4295.4731
+        },
+        "page_macro_mae": {
+          "median": 3381.5556,
+          "metadata_ridge": 5035.8361,
+          "caption_ridge": 4295.4731
+        },
+        "by_format": {
+          "post": {
+            "posts": 8,
+            "pages": 8,
+            "mae": {
+              "median": 3381.625,
+              "metadata_ridge": 5094.7553,
+              "caption_ridge": 4469.6265
+            }
+          },
+          "reel": {
+            "posts": 1,
+            "pages": 1,
+            "mae": {
+              "median": 3381.0,
+              "metadata_ridge": 4564.4825,
+              "caption_ridge": 2902.2465
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -4,8 +4,12 @@ __pycache__/
 instance/
 *.pyc
 .env
+tmp/
+EngageIQ.zip
 .env.*
 !.env.example
 *.sqlite
 *.sqlite3
 *.db
+EngageIQ-main.zip
+output/report/

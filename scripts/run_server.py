@@ -1,6 +1,7 @@
 """Start the local app without colliding with another project; open only when ready."""
 import argparse
 import json
+import socket
 import sys
 import threading
 import time
@@ -12,6 +13,12 @@ from werkzeug.serving import make_server
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from backend import create_app
+
+def port_in_use(port):
+    # Windows lets a second server bind a busy port, so a failed bind is not a reliable check.
+    with socket.socket() as probe:
+        probe.settimeout(1)
+        return probe.connect_ex(('127.0.0.1', port)) == 0
 
 def main():
     parser = argparse.ArgumentParser()
@@ -31,8 +38,9 @@ def main():
                 return
         except Exception:
             pass
+        if port_in_use(port):
+            continue
         try:
-            # make_server binds now, avoiding a probe/start race.
             server = make_server('127.0.0.1', port, app, threaded=True)
             break
         except (OSError, SystemExit):
