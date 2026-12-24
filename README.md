@@ -6,7 +6,6 @@ A local Flask application for historical Facebook engagement analytics, pre-publ
 
 - [Technical guide and walkthrough](output/pdf/EngageIQ_Technical_Guide_and_Walkthrough.pdf): how the code runs, diagrams, the caption benchmark, and every screen with close-ups.
 - [Setup and project guide](output/pdf/EngageIQ_Setup_and_Project_Guide.pdf): short setup reference.
-- [Project report](output/report/): the academic report as DOCX and PDF.
 
 ## Project layout
 
@@ -19,7 +18,7 @@ A local Flask application for historical Facebook engagement analytics, pre-publ
 | `scripts/` | Download, prepare, train, preflight, serve, benchmark and package |
 | `tests/` | Automated tests |
 | `docs/` | API, dataset, model and plan documents; `docs/guide/` builds the technical guide |
-| `output/` | Finished PDFs, report and benchmark results |
+| `output/` | Finished guides and benchmark results |
 
 ## Run on Windows
 
